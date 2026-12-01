@@ -28,14 +28,14 @@ public class Main implements QuarkusApplication {
         System.out.println("Hello, Quarkus!");
 
 
-        //BuscarPorNumeroNamed 
+    
         Pedido pedido2 = new Pedido();
         pedido2.setNumero("PED-001");
         pedido2.setProducto("Laptop");
 
-       pedidoService.guardar(pedido2);
+       //pedidoService.guardar(pedido2);
 
-
+    //BuscarPorNumeroNamed 
       Optional<Pedido> pedidoEncontrado=  pedidoService.buscarPorNumeroNamed("PED-001");
        
       System.out.println("Pedido Encontrado por número(Named): " + pedidoEncontrado);
@@ -45,6 +45,19 @@ public class Main implements QuarkusApplication {
       Optional<Pedido> pedidoEncontrado2 = pedidoService.buscarPorProductoNamed("Laptop");
    System.out.println("Pedido Encontrado por producto(Named): " + pedidoEncontrado2);
       
+
+
+
+       //BuscarPorNumeroNamedNative
+      Optional<Pedido> pedidoEncontrado3=  pedidoService.buscarPorNumeroNamedNative("PED-001");
+       
+      System.out.println("Pedido Encontrado por número(NamedNative): " + pedidoEncontrado3);
+
+            //buscar por producto NamedNative
+
+      Optional<Pedido> pedidoEncontrado4 = pedidoService.buscarPorProductoNamedNative("Laptop");
+   System.out.println("Pedido Encontrado por producto(NamedNative): " + pedidoEncontrado4);
+       
 
         return 0;
     }

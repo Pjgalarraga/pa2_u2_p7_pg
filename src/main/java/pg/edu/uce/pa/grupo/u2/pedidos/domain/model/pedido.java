@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
@@ -20,6 +22,12 @@ import java.time.LocalDateTime;
 
         @NamedQuery(name = "Pedido.buscarPorNumero", query = "SELECT p FROM Pedido p Where p.numero = :numero"),
         @NamedQuery(name = "Pedido.buscarPorProducto", query = "SELECT p FROM Pedido p Where p.producto = :producto")
+})
+
+@NamedNativeQueries ({
+    @NamedNativeQuery (name = "Pedido.buscarPorNumeroNative", query = "SELECT * FROM pedidos p WHERE p.pedd_numero= :numero", resultClass = Pedido.class),
+    @NamedNativeQuery (name = "Pedido.buscarPorProductoNative", query = "SELECT * FROM pedidos p WHERE p.pedd_producto= :producto", resultClass = Pedido.class)
+    
 })
 
 @Entity // esta clase es administrada por Jakarta Persistence API
