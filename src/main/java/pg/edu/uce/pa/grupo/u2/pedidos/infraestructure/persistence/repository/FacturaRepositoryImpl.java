@@ -42,7 +42,7 @@ public class FacturaRepositoryImpl implements FacturaRepository{
     @Override
     public Optional<Factura> readByNumber(String numero) {
     
-        TypedQuery <Factura> query = this.entityManager.createQuery("SELECT f FROM factura f WHERE f.numero = :numeroVariable", Factura.class); 
+        TypedQuery <Factura> query = this.entityManager.createQuery("SELECT f FROM Factura f WHERE f.numero = :numeroVariable", Factura.class); 
         query.setParameter("numeroVariable", numero);
         return Optional.ofNullable(query.getSingleResult());
     }

@@ -43,7 +43,7 @@ public class PagoRepositoryImpl implements PagoRepository{
 
     @Override
     public Optional<Pago> readByNumber(String numero) {
-      TypedQuery <Pago> query = this.entityManage.createQuery("SELECT p FROM pago p WHERE p.numero = :numeroVariable", Pago.class);
+      TypedQuery <Pago> query = this.entityManage.createQuery("SELECT p FROM Pago p WHERE p.numero = :numeroVariable", Pago.class);
       query.setParameter("numeroVariable", numero);
 
       return Optional.ofNullable(query.getSingleResult());

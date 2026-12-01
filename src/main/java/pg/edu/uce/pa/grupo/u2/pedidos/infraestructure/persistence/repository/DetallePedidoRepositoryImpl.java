@@ -45,7 +45,7 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository{
     @Override
     public Optional<DetallePedido> readByNumber(String numero) {
     
-        TypedQuery <DetallePedido> query = this.entityManager.createQuery("SELECT d FROM detallePedido d WHERE d.numero = :numeroVariable", DetallePedido.class);
+        TypedQuery <DetallePedido> query = this.entityManager.createQuery("SELECT d FROM DetallePedido d WHERE d.numero = :numeroVariable", DetallePedido.class);
 
         query.setParameter("numeroVariable", numero);
 
