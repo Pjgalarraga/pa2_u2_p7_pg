@@ -26,72 +26,24 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
         System.out.println("Hello, Quarkus!");
-  
-
-        //Read(buscar)
-        Optional<Pedido> pedido1= this.pedidoService.buscarPorId(2);
-if(pedido1.isPresent()){
-   System.out.println("Pedido encontrado:" + pedido1.get());
-  
-}else{
-    
-   System.out.println("Pedido no encontrado");
-}
-
-//Insertar 
-        Pedido pedido2= new Pedido();
-        pedido2.setNumero("PED-003");
-      //  this.pedidoService.guardar(pedido2);
-       // System.out.println("Pedido insertado:" + pedido2);
 
 
-//READ BY NUMBER
- /* 
-Optional<Pedido> pedidoByNumber= this.pedidoService.buscarPorNumero("PED-001");
-if(pedidoByNumber.isPresent()){
-   System.out.println("Pedido encontrado por número:" + pedidoByNumber.get());
-  
-}else{
-    
-   System.out.println("Pedido no encontrado por número");
-}*/
+        //BuscarPorNumeroNamed 
+        Pedido pedido2 = new Pedido();
+        pedido2.setNumero("PED-001");
+        pedido2.setProducto("Laptop");
 
-//READ BY NUMBER Native
- 
-Optional<Pedido> pedidoByNumber= this.pedidoService.buscarPorNumeroNative("PED-003");
-if(pedidoByNumber.isPresent()){
-   System.out.println("Pedido encontrado por número (Native):" + pedidoByNumber.get());
-  
-}else{
-    
-   System.out.println("Pedido no encontrado por número (native)");
-}
-
-/* 
-//Read All
-List<Pedido> listaPedidos = this.pedidoService.buscarTodo();
-
-for(Pedido pedidos:listaPedidos){
-   System.out.println("Pedido encontrado: ");
-
-   System.out.println(pedidos);
-
-}*/
+       pedidoService.guardar(pedido2);
 
 
+      Optional<Pedido> pedidoEncontrado=  pedidoService.buscarPorNumeroNamed("PED-001");
+       
+      System.out.println("Pedido Encontrado por número(Named): " + pedidoEncontrado);
 
-//Read All
-List<Pedido> listaPedidos = this.pedidoService.buscarTodoNative();
+      //buscar por producto Named
 
-for(Pedido pedidos:listaPedidos){
-   System.out.println("Pedido encontrado(native): ");
-
-   System.out.println(pedidos);
-
-}
-
-         
-
+      Optional<Pedido> pedidoEncontrado2 = pedidoService.buscarPorProductoNamed("Laptop");
+   System.out.println("Pedido Encontrado por producto(Named): " + pedidoEncontrado2);
       
 
         return 0;
