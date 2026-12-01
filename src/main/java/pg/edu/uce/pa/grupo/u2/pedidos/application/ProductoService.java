@@ -1,10 +1,12 @@
 package pg.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
 
@@ -25,6 +27,19 @@ public class ProductoService {
 
     public Optional<Producto> buscarPorNumero(String numero){
         return  this.productoRepository.readByNumber(numero);
+    }
+
+
+    public  List<Producto> buscarTodo(){
+        return this.productoRepository.readAll();
+    }
+
+    public Optional<Producto> buscarPorNumeroNative(String numero){
+        return this.productoRepository.readByNumberNative(numero);
+    }
+
+     public  List<Producto> buscarTodoNative(){
+        return this.productoRepository.readAllNative();
     }
 
     public void actualizar(Producto producto){

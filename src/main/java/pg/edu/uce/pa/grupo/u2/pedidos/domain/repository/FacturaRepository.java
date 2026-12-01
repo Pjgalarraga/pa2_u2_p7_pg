@@ -19,6 +19,11 @@ public interface FacturaRepository {
     
     public List<Factura> readAll();
 
+    public Optional<Factura> readByNumberNative(String numero);
+    
+    public List<Factura> readAllNative();
+
+
     // Update
     public void update(Factura factura);
 

@@ -17,6 +17,11 @@ public interface ClienteRepository {
     
     public List<Cliente> readAll();
 
+     public Optional<Cliente> readByNumberNative(String numero);
+    
+    public List<Cliente> readAllNative();
+
+
     // Update
     public void update(Cliente pedido);
 

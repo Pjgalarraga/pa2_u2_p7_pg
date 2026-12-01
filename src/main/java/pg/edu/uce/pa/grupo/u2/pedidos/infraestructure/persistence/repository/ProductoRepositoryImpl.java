@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
@@ -47,9 +48,32 @@ public class ProductoRepositoryImpl implements ProductoRepository {
       return Optional.ofNullable(query.getSingleResult());
     }
 
-    @Override
+  @Override
     public List<Producto> readAll() {
-    return null;
- }
+        TypedQuery<Producto> query = this.entityManager.createQuery("SELECT p FROM Producto p", Producto.class );
+        return query.getResultList();
 
+
+         }
+
+    @Override
+    public Optional<Producto> readByNumberNative(String numero) {
+  
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM productos p WHERE p.prod_numero= :numero", Producto.class);
+
+        myQuery.setParameter("numero", numero);
+
+        return Optional.ofNullable((Producto)myQuery.getSingleResult());
+
+    }
+
+
+
+    @Override
+    public List<Producto> readAllNative() {
+
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM productos p", Producto.class);
+        return myQuery.getResultList();
+
+    }
 }

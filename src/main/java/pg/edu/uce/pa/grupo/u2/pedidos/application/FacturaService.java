@@ -1,11 +1,13 @@
 package pg.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 
 @ApplicationScoped 
@@ -32,6 +34,18 @@ public class FacturaService {
 
         return this.facturaRepository.readByNumber(numero);
 
+    }
+
+    public  List<Factura> buscarTodo(){
+        return this.facturaRepository.readAll();
+    }
+
+    public Optional<Factura> buscarPorNumeroNative(String numero){
+        return this.facturaRepository.readByNumberNative(numero);
+    }
+
+     public  List<Factura> buscarTodoNative(){
+        return this.facturaRepository.readAllNative();
     }
 
     public void actualizar(Factura factura){

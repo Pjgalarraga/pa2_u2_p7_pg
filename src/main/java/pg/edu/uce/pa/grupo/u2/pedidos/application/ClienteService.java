@@ -1,11 +1,13 @@
 package pg.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import pg.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository.ClienteRepositoryImpl;
 
@@ -29,6 +31,18 @@ public class ClienteService {
 
     public  Optional <Cliente> buscarPorNumero(String numero){
         return this.clienteRepository.readByNumber(numero);
+    }
+
+    public  List<Cliente> buscarTodo(){
+        return this.clienteRepository.readAll();
+    }
+
+    public Optional<Cliente> buscarPorNumeroNative(String numero){
+        return this.clienteRepository.readByNumberNative(numero);
+    }
+
+     public  List<Cliente> buscarTodoNative(){
+        return this.clienteRepository.readAllNative();
     }
 
     public void actualizar(Cliente cliente){

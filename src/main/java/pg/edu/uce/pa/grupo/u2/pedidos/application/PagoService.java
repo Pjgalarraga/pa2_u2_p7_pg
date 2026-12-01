@@ -1,11 +1,13 @@
 package pg.edu.uce.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
 
 @ApplicationScoped 
@@ -25,6 +27,18 @@ public class PagoService {
 
      public Optional<Pago> buscarPorNumero(String numero){
         return this.pagoRepository.readByNumber(numero);
+    }
+
+    public  List<Pago> buscarTodo(){
+        return this.pagoRepository.readAll();
+    }
+
+    public Optional<Pago> buscarPorNumeroNative(String numero){
+        return this.pagoRepository.readByNumberNative(numero);
+    }
+
+     public  List<Pago> buscarTodoNative(){
+        return this.pagoRepository.readAllNative();
     }
     
 

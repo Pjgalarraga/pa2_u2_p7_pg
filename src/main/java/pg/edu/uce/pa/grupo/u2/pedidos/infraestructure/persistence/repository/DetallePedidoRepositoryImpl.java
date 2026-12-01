@@ -6,9 +6,11 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.ClienteRepository;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
 
@@ -53,10 +55,34 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository{
     }
     
 
-    @Override
+  @Override
     public List<DetallePedido> readAll() {
-   return null;
-}
+        TypedQuery<DetallePedido> query = this.entityManager.createQuery("SELECT d FROM DetallePedido d", DetallePedido.class );
+        return query.getResultList();
+
+
+         }
+
+    @Override
+    public Optional<DetallePedido> readByNumberNative(String numero) {
+  
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM detallePedidos d WHERE d.dePe_numero= :numero", DetallePedido.class);
+
+        myQuery.setParameter("numero", numero);
+
+        return Optional.ofNullable((DetallePedido)myQuery.getSingleResult());
+
+    }
+
+
+
+    @Override
+    public List<DetallePedido> readAllNative() {
+
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM detallePedidos d", DetallePedido.class);
+        return myQuery.getResultList();
+
+    }
 
         
 

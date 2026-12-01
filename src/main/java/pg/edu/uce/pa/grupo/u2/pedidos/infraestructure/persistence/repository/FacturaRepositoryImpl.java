@@ -6,8 +6,10 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
 
 @ApplicationScoped 
@@ -49,7 +51,31 @@ public class FacturaRepositoryImpl implements FacturaRepository{
 
     @Override
     public List<Factura> readAll() {
-  return null;
+        TypedQuery<Factura> query = this.entityManager.createQuery("SELECT p FROM Pedido p", Factura.class );
+        return query.getResultList();
+
+
+         }
+
+    @Override
+    public Optional<Factura> readByNumberNative(String numero) {
+  
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM facturas f WHERE f.fac_numero= :numero", Factura.class);
+
+        myQuery.setParameter("numero", numero);
+
+        return Optional.ofNullable((Factura)myQuery.getSingleResult());
+
+    }
+
+
+
+    @Override
+    public List<Factura> readAllNative() {
+
+        Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM facturas d", Factura.class);
+        return myQuery.getResultList();
+
     }
 
 }

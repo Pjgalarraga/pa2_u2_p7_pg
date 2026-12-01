@@ -2,6 +2,7 @@ package pg.edu.uce.pa.grupo.u2;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import io.quarkus.runtime.QuarkusApplication;
@@ -79,6 +80,17 @@ if(pedidoByNumber.isPresent()){
    System.out.println("Pedido no encontrado por número");
 }*/
 
+//Read All Native
+List<Pedido> listaPedidos = this.pedidoService.buscarTodoNative();
+
+for(Pedido pedidos:listaPedidos){
+   System.out.println("Pedido encontrado(native): ");
+
+   System.out.println(pedidos);
+
+}
+
+
 //Cliente ----------------------------------------------------------------------------------------------
    //Read(buscar)
         Optional<Cliente> cliente1= this.clienteService.buscarPorId(5);
@@ -98,16 +110,27 @@ if(cliente1.isPresent()){
         System.out.println("Cliente insertado:" + cliente2);
 
 
-//READ BY NUMBER
+//READ BY NUMBER Native
 
-Optional<Cliente> clienteByNumber= this.clienteService.buscarPorNumero("CLIE-001");
+Optional<Cliente> clienteByNumber= this.clienteService.buscarPorNumeroNative("CLIE-001");
 if(clienteByNumber.isPresent()){
-   System.out.println("Cliente encontrado por número:" + clienteByNumber.get());
+   System.out.println("Cliente encontrado por número(Native):" + clienteByNumber.get());
   
 }else{
     
-   System.out.println("Cliente no encontrado por número");
+   System.out.println("Cliente no encontrado por número(native)");
 }
+
+//Read All Native
+List<Cliente> listaClientes = this.clienteService.buscarTodoNative();
+
+for(Cliente cliente:listaClientes){
+   System.out.println("Cliente encontrado(native): ");
+
+   System.out.println(cliente);
+
+}
+
 
 //Detalle Pedido----------------------------------------------------------------------------------------
   /*  //Read(buscar)
@@ -127,15 +150,25 @@ if(detallePedido1.isPresent()){
         System.out.println("Detalle pedido insertado:" + detallePedido2);
 
 */
-//READ BY NUMBER
+//READ BY NUMBER Native
 
-Optional<DetallePedido> detallePedidoByNumber= this.detallePedidoService.buscarPorNumero("DetPed-002");
+Optional<DetallePedido> detallePedidoByNumber= this.detallePedidoService.buscarPorNumeroNative("DetPed-002");
 if(detallePedidoByNumber.isPresent()){
-   System.out.println("Detalle Pedido encontrado por número:" + detallePedidoByNumber.get());
+   System.out.println("Detalle Pedido encontrado por número(Native):" + detallePedidoByNumber.get());
   
 }else{
     
-   System.out.println("Detalle pedido no encontrado por número");
+   System.out.println("Detalle pedido no encontrado por número(Native)");
+}
+
+//Read All Native
+List<DetallePedido> listaDetalles = this.detallePedidoService.buscarTodoNative();
+
+for(DetallePedido pedidos:listaDetalles){
+   System.out.println("Detalle Pedido encontrado(native): ");
+
+   System.out.println(pedidos);
+
 }
 
 //Factura-----------------------------------------------------------------------------------------------------------
@@ -152,19 +185,29 @@ if(factura.isPresent()){
 //Insertar 
         Factura factura2= new Factura();
         factura2.setNumero("Fac-002");
-       this.facturaService.guardar(factura2);
+      // this.facturaService.guardar(factura2);
         System.out.println("Factura insertada:" + factura2);
 
 
-//READ BY NUMBER
+//READ BY NUMBER Native
 
-Optional<Factura> facturaByNumber= this.facturaService.buscarPorNumero("Fac-002");
+Optional<Factura> facturaByNumber= this.facturaService.buscarPorNumeroNative("Fac-002");
 if(facturaByNumber.isPresent()){
-   System.out.println("Factura encontrada por número:" + facturaByNumber.get());
+   System.out.println("Factura encontrada por número(Native):" + facturaByNumber.get());
   
 }else{
     
-   System.out.println("Factura no encontrada por número");
+   System.out.println("Factura no encontrada por número(Native)");
+}
+
+//Read All Native
+List<Factura> listaFacturas = this.facturaService.buscarTodoNative();
+
+for(Factura factura:listaFacturas){
+   System.out.println("Factura encontrada(native): ");
+
+   System.out.println(factura);
+
 }
         
 
@@ -186,15 +229,26 @@ if(pago.isPresent()){
         System.out.println("Pago insertado:" + pago2);
 
 
-//READ BY NUMBER
+//READ BY NUMBER Native
 
-Optional<Pago> pagoByNumber= this.pagoService.buscarPorNumero("Pag-001");
+Optional<Pago> pagoByNumber= this.pagoService.buscarPorNumeroNative("Pag-001");
 if(pagoByNumber.isPresent()){
-   System.out.println("Pago encontrado por número:" + pagoByNumber.get());
+   System.out.println("Pago encontrado por número(Native):" + pagoByNumber.get());
   
 }else{
     
-   System.out.println("Pago no encontrado por número");
+   System.out.println("Pago no encontrado por número(Native)");
+}
+
+
+//Read All Native
+List<Pago> listaPagos = this.pagoService.buscarTodoNative();
+
+for(Pago pagos:listaPagos){
+   System.out.println("Pago encontrado(native): ");
+
+   System.out.println(pagos);
+
 }
 
 //Producto---------------------------------------------------------------------------------------
@@ -215,16 +269,29 @@ if(producto.isPresent()){
         System.out.println("Producto insertado:" + producto2);
 
 
-//READ BY NUMBER
+//READ BY NUMBER NATIVE
 
-Optional<Producto> productoByNumber= this.productoService.buscarPorNumero("Prod-001");
+Optional<Producto> productoByNumber= this.productoService.buscarPorNumeroNative("Prod-001");
 if(productoByNumber.isPresent()){
-   System.out.println("Producto encontrado por número:" + productoByNumber.get());
+   System.out.println("Producto encontrado por número(Native):" + productoByNumber.get());
   
 }else{
     
-   System.out.println("Producto no encontrado por número");
+   System.out.println("Producto no encontrado por número(Native)");
 }
+
+
+//Read All Native
+List<Producto> listaProductos = this.productoService.buscarTodoNative();
+
+for(Producto productos:listaProductos){
+   System.out.println("Producto encontrado(native): ");
+
+   System.out.println(productos);
+
+}
+
+
 
          
 
