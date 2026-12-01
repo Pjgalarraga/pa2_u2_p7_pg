@@ -20,6 +20,9 @@ public interface PagoRepository {
     public List<Pago> readAll();
 
      public Optional<Pago> readByNumberNative(String numero);
+
+        public Optional<Pago> readByNumberNamed(String numero);
+  
     
     public List<Pago> readAllNative();
 

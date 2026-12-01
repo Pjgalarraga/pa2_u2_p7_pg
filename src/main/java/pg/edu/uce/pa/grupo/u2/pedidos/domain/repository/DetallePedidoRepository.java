@@ -20,6 +20,9 @@ public interface DetallePedidoRepository {
     public List<DetallePedido> readAll();
 
      public Optional<DetallePedido> readByNumberNative(String numero);
+
+        public Optional<DetallePedido> readByNumberNamed(String numero);
+    public Optional<DetallePedido> readByProductIdNamed(int idProducto);
     
     public List<DetallePedido> readAllNative();
 

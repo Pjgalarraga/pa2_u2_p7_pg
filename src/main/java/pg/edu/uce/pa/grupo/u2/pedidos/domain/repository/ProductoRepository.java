@@ -19,6 +19,9 @@ public interface ProductoRepository {
     public List<Producto> readAll();
 
      public Optional<Producto> readByNumberNative(String numero);
+
+        public Optional<Producto> readByNumberNamed(String numero);
+    public Optional<Producto> readByNameNamed(String nombre);
     
     public List<Producto> readAllNative();
 

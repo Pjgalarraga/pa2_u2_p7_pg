@@ -14,6 +14,13 @@ import java.time.LocalDateTime;
 import jakarta.persistence.*;
 
 
+
+@NamedQueries({
+
+        @NamedQuery(name = "Pedido.buscarPorNumero", query = "SELECT p FROM Pedido p Where p.numero = :numero"),
+        @NamedQuery(name = "Pedido.buscarPorProducto", query = "SELECT p FROM Pedido p Where p.producto = :producto")
+})
+
 @Entity // esta clase es administrada por Jakarta Persistence API
 @Table(name = "pedidos") //nombre de la tabla en la base de datos
 

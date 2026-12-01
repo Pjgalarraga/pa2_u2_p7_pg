@@ -20,6 +20,10 @@ public interface FacturaRepository {
     public List<Factura> readAll();
 
     public Optional<Factura> readByNumberNative(String numero);
+
+    
+   public Optional<Factura> readByNumberNamed(String numero);
+
     
     public List<Factura> readAllNative();
 

@@ -8,6 +8,7 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Producto;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.ProductoRepository;
@@ -76,4 +77,26 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         return myQuery.getResultList();
 
     }
+
+    @Override
+    public Optional<Producto> readByNumberNamed(String numero) {
+    TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorNumero", Producto.class);
+        myQuery.setParameter("numero", numero);
+         Producto producto = null;
+      if(!myQuery.getResultList().isEmpty()){
+       producto = myQuery.getResultList().get(0);
+      }
+    return Optional.ofNullable(producto);
+
+}
+
+    @Override
+    public Optional<Producto> readByNameNamed(String nombre) {
+   TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        myQuery.setParameter("nombre", nombre);
+         Producto producto = null;
+      if(!myQuery.getResultList().isEmpty()){
+       producto = myQuery.getResultList().get(0);
+      }
+    return Optional.ofNullable(producto); }
 }

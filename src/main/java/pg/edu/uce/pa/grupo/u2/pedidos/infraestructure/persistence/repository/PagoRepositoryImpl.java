@@ -8,6 +8,7 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
@@ -80,5 +81,15 @@ public class PagoRepositoryImpl implements PagoRepository{
         return myQuery.getResultList();
 
     }
+
+    @Override
+    public Optional<Pago> readByNumberNamed(String numero) {
+     TypedQuery<Pago> myQuery = this.entityManage.createNamedQuery("Pago.buscarPorNumero", Pago.class);
+        myQuery.setParameter("numero", numero);
+         Pago pago = null;
+      if(!myQuery.getResultList().isEmpty()){
+       pago = myQuery.getResultList().get(0);
+      }
+    return Optional.ofNullable(pago); }
 
 }

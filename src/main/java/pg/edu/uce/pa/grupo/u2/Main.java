@@ -89,210 +89,90 @@ for(Pedido pedidos:listaPedidos){
    System.out.println(pedidos);
 
 }
+ Pedido pedido2 = new Pedido();
+        pedido2.setNumero("PED-007");
+        pedido2.setProducto("Laptop");
 
+       pedidoService.guardar(pedido2);
 
-//Cliente ----------------------------------------------------------------------------------------------
-   //Read(buscar)
-        Optional<Cliente> cliente1= this.clienteService.buscarPorId(5);
-if(cliente1.isPresent()){
-   System.out.println("Cliente encontrado:" + cliente1.get());
-  
-}else{
-    
-   System.out.println("Cliente no encontrado");
-}
+//Buscar por numero Named
+ Optional<Pedido> pedidoEncontrado=  pedidoService.buscarPorNumeroNamed("PED-001");
+       
+      System.out.println("Pedido Encontrado por número(Named): " + pedidoEncontrado);
 
          
-//Insertar 
-        Cliente cliente2= new Cliente();
-        cliente2.setNumero("CLIE-001");
-       // this.clienteService.guardar(cliente2);
-        System.out.println("Cliente insertado:" + cliente2);
+      //buscar por producto Named
 
+      Optional<Pedido> pedidoEncontrado2 = pedidoService.buscarPorProductoNamed("Laptop");
+   System.out.println("Pedido Encontrado por producto(Named): " + pedidoEncontrado2);
 
-//READ BY NUMBER Native
+//Cliente ----------------------------------------------------------------------------------------------
+ 
+Cliente c1 = new Cliente();
+c1.setNumero("001");
+c1.setCorreo("ejemplo@uce");
 
-Optional<Cliente> clienteByNumber= this.clienteService.buscarPorNumeroNative("CLIE-001");
-if(clienteByNumber.isPresent()){
-   System.out.println("Cliente encontrado por número(Native):" + clienteByNumber.get());
-  
-}else{
-    
-   System.out.println("Cliente no encontrado por número(native)");
-}
+clienteService.guardar(c1);
 
-//Read All Native
-List<Cliente> listaClientes = this.clienteService.buscarTodoNative();
+//Buscar por numero Named
+ Optional<Cliente> cliente=  clienteService.buscarPorNumeroNamed("001");
+       
+      System.out.println("Cliente Encontrado por número(Named): " + cliente);
 
-for(Cliente cliente:listaClientes){
-   System.out.println("Cliente encontrado(native): ");
+         
+      //buscar por nombre Named
 
-   System.out.println(cliente);
-
-}
+      Optional<Cliente> clienteEncontrado = clienteService.buscarPorCorreoNamed("ejemplo@uce");
+   System.out.println("Cliente Encontrado por producto(Named): " + clienteEncontrado);
 
 
 //Detalle Pedido----------------------------------------------------------------------------------------
-  /*  //Read(buscar)
-        Optional<DetallePedido> detallePedido1= this.detallePedidoService.buscarPorId(5);
-if(detallePedido1.isPresent()){
-   System.out.println("Cliente encontrado:" + detallePedido1.get());
-  
-}else{
-    
-   System.out.println("Detalle pedido no encontrado");
-}
 
-//Insertar 
-        DetallePedido detallePedido2= new DetallePedido();
-        detallePedido2.setNumero("DetPed-002");
-       //this.detallePedidoService.guardar(detallePedido2);
-        System.out.println("Detalle pedido insertado:" + detallePedido2);
+DetallePedido d1 = new DetallePedido();
+d1.setNumero("001");
+d1.setIdProducto(1);
+detallePedidoService.guardar(d1);
 
-*/
-//READ BY NUMBER Native
+Optional<DetallePedido> detallePedido1 = this.detallePedidoService.buscarPorNumeroNamed("001");
+System.out.println("Detalle pedido encontrado por número(Named): " + detallePedido1);
 
-Optional<DetallePedido> detallePedidoByNumber= this.detallePedidoService.buscarPorNumeroNative("DetPed-002");
-if(detallePedidoByNumber.isPresent()){
-   System.out.println("Detalle Pedido encontrado por número(Native):" + detallePedidoByNumber.get());
-  
-}else{
-    
-   System.out.println("Detalle pedido no encontrado por número(Native)");
-}
 
-//Read All Native
-List<DetallePedido> listaDetalles = this.detallePedidoService.buscarTodoNative();
-
-for(DetallePedido pedidos:listaDetalles){
-   System.out.println("Detalle Pedido encontrado(native): ");
-
-   System.out.println(pedidos);
-
-}
+Optional<DetallePedido> detallePedido2= this.detallePedidoService.buscarPorProductoIdNamed(1);
+System.out.println("Detalle pedido encontrado por id producto(Named): " + detallePedido2);
 
 //Factura-----------------------------------------------------------------------------------------------------------
-   /*  //Read(buscar)
-        Optional<Factura> factura= this.facturaService.buscarPorId(5);
-if(factura.isPresent()){
-   System.out.println("factura encontrada:" + factura.get());
-  
-}else{
-    
-   System.out.println("Factura no encontrada");
-}
- */
-//Insertar 
-        Factura factura2= new Factura();
-        factura2.setNumero("Fac-002");
-      // this.facturaService.guardar(factura2);
-        System.out.println("Factura insertada:" + factura2);
+  Factura f1 = new Factura();
+  f1.setNumero("001");
+  this.facturaService.guardar(f1);
 
+  Optional<Factura> factura1 = this.facturaService.buscarPorNumeroNamed("001");
+  System.out.println("Factura encontrada por numero(Named):" + factura1);
 
-//READ BY NUMBER Native
-
-Optional<Factura> facturaByNumber= this.facturaService.buscarPorNumeroNative("Fac-002");
-if(facturaByNumber.isPresent()){
-   System.out.println("Factura encontrada por número(Native):" + facturaByNumber.get());
-  
-}else{
-    
-   System.out.println("Factura no encontrada por número(Native)");
-}
-
-//Read All Native
-List<Factura> listaFacturas = this.facturaService.buscarTodoNative();
-
-for(Factura factura:listaFacturas){
-   System.out.println("Factura encontrada(native): ");
-
-   System.out.println(factura);
-
-}
         
 
 //Pago----------------------------------------------------------------------------------------
-  //Read(buscar)
-        Optional<Pago> pago= this.pagoService.buscarPorId(5);
-if(pago.isPresent()){
-   System.out.println("pago encontrado:" + pago.get());
-  
-}else{
-    
-   System.out.println("pago no encontrado");
-}
+ 
+Pago p1 = new Pago();
+  p1.setNumero("001");
+  this.pagoService.guardar(p1);
 
-//Insertar 
-        Pago pago2= new Pago();
-        pago2.setNumero("Pag-001");
-       //this.pagoService.guardar(pago2);
-        System.out.println("Pago insertado:" + pago2);
+  Optional<Pago> pago1 = this.pagoService.buscarPorNumeroNamed("001");
+  System.out.println("Pago encontrado por numero(Named):" + pago1);
 
-
-//READ BY NUMBER Native
-
-Optional<Pago> pagoByNumber= this.pagoService.buscarPorNumeroNative("Pag-001");
-if(pagoByNumber.isPresent()){
-   System.out.println("Pago encontrado por número(Native):" + pagoByNumber.get());
-  
-}else{
-    
-   System.out.println("Pago no encontrado por número(Native)");
-}
-
-
-//Read All Native
-List<Pago> listaPagos = this.pagoService.buscarTodoNative();
-
-for(Pago pagos:listaPagos){
-   System.out.println("Pago encontrado(native): ");
-
-   System.out.println(pagos);
-
-}
-
+        
 //Producto---------------------------------------------------------------------------------------
- //Read(buscar)
-        Optional<Producto> producto= this.productoService.buscarPorId(5);
-if(producto.isPresent()){
-   System.out.println("proucto encontrado:" + producto.get());
-  
-}else{
-    
-   System.out.println("Producto no encontrado");
-}
+ Producto pro1 = new Producto();
+  pro1.setNumero("001");
+  pro1.setNombre("Telefono");
+  this.productoService.guardar(pro1);
 
-//Insertar 
-        Producto producto2= new Producto();
-        producto2.setNumero("Prod-001");
-       //this.productoService.guardar(producto2);
-        System.out.println("Producto insertado:" + producto2);
+  Optional<Producto> producto1 = this.productoService.buscarPorNumeroNamed("001");
+  System.out.println("Producto encontrado por numero(Named):" + producto1);
 
+  Optional<Producto> producto2 = this.productoService.buscarPorNombreNamed("Telefono");
+    System.out.println("Producto encontrado por nombre(Named):" + producto2);
 
-//READ BY NUMBER NATIVE
-
-Optional<Producto> productoByNumber= this.productoService.buscarPorNumeroNative("Prod-001");
-if(productoByNumber.isPresent()){
-   System.out.println("Producto encontrado por número(Native):" + productoByNumber.get());
-  
-}else{
-    
-   System.out.println("Producto no encontrado por número(Native)");
-}
-
-
-//Read All Native
-List<Producto> listaProductos = this.productoService.buscarTodoNative();
-
-for(Producto productos:listaProductos){
-   System.out.println("Producto encontrado(native): ");
-
-   System.out.println(productos);
-
-}
-
-
-
+        
          
 
       
