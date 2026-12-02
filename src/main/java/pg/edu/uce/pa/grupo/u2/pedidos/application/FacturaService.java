@@ -48,6 +48,10 @@ public class FacturaService {
         return this.facturaRepository.readByNumberNamed(numero);
     }
 
+        public Optional<Factura> buscarPorNumeroNamedNative(String numero){
+        return this.facturaRepository.readByNumberNamedNative(numero);
+    }
+
 
 
      public  List<Factura> buscarTodoNative(){

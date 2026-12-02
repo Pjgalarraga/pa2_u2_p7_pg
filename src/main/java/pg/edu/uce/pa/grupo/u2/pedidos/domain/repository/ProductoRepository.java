@@ -22,6 +22,11 @@ public interface ProductoRepository {
 
         public Optional<Producto> readByNumberNamed(String numero);
     public Optional<Producto> readByNameNamed(String nombre);
+
+          public Optional<Producto> readByNumberNamedNative(String numero);
+      public Optional<Producto> readByNameNamedNative(String nombre);
+
+
     
     public List<Producto> readAllNative();
 

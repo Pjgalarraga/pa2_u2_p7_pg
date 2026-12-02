@@ -91,4 +91,14 @@ public class FacturaRepositoryImpl implements FacturaRepository{
 
 }
 
+    @Override
+    public Optional<Factura> readByNumberNamedNative(String numero) {
+      TypedQuery<Factura> myQuery = this.entityManager.createNamedQuery("Factura.buscarPorNumeroNative", Factura.class);
+        myQuery.setParameter("numero", numero);
+         Factura factura = null;
+      if(!myQuery.getResultList().isEmpty()){
+       factura = myQuery.getResultList().get(0);
+      }
+    return Optional.ofNullable(factura); }
+
 }

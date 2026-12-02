@@ -41,6 +41,10 @@ public class PagoService {
         return this.pagoRepository.readByNumberNamed(numero);
     }
 
+      public Optional<Pago> buscarPorNumeroNamedNative(String numero){
+        return this.pagoRepository.readByNumberNamedNative(numero);
+    }
+
 
 
      public  List<Pago> buscarTodoNative(){

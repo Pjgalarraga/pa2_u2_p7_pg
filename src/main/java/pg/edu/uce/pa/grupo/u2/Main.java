@@ -93,7 +93,7 @@ for(Pedido pedidos:listaPedidos){
         pedido2.setNumero("PED-007");
         pedido2.setProducto("Laptop");
 
-       pedidoService.guardar(pedido2);
+     //  pedidoService.guardar(pedido2);
 
 //Buscar por numero Named
  Optional<Pedido> pedidoEncontrado=  pedidoService.buscarPorNumeroNamed("PED-001");
@@ -106,6 +106,17 @@ for(Pedido pedidos:listaPedidos){
       Optional<Pedido> pedidoEncontrado2 = pedidoService.buscarPorProductoNamed("Laptop");
    System.out.println("Pedido Encontrado por producto(Named): " + pedidoEncontrado2);
 
+     //BuscarPorNumeroNamedNative
+      Optional<Pedido> pedidoEncontrado3=  pedidoService.buscarPorNumeroNamedNative("PED-001");
+       
+      System.out.println("Pedido Encontrado por número(NamedNative): " + pedidoEncontrado3);
+
+            //buscar por producto NamedNative
+
+      Optional<Pedido> pedidoEncontrado4 = pedidoService.buscarPorProductoNamedNative("Laptop");
+   System.out.println("Pedido Encontrado por producto(NamedNative): " + pedidoEncontrado4);
+       
+
 //Cliente ----------------------------------------------------------------------------------------------
  
 Cliente c1 = new Cliente();
@@ -114,16 +125,16 @@ c1.setCorreo("ejemplo@uce");
 
 clienteService.guardar(c1);
 
-//Buscar por numero Named
- Optional<Cliente> cliente=  clienteService.buscarPorNumeroNamed("001");
+//Buscar por numero Named Native
+ Optional<Cliente> cliente=  clienteService.buscarPorNumeroNamedNative("001");
        
-      System.out.println("Cliente Encontrado por número(Named): " + cliente);
+      System.out.println("Cliente Encontrado por número(NamedNative): " + cliente);
 
          
-      //buscar por nombre Named
+      //buscar por nombre Named Native
 
-      Optional<Cliente> clienteEncontrado = clienteService.buscarPorCorreoNamed("ejemplo@uce");
-   System.out.println("Cliente Encontrado por producto(Named): " + clienteEncontrado);
+      Optional<Cliente> clienteEncontrado = clienteService.buscarPorCorreoNamedNative("ejemplo@uce");
+   System.out.println("Cliente Encontrado por producto(NamedNative): " + clienteEncontrado);
 
 
 //Detalle Pedido----------------------------------------------------------------------------------------
@@ -133,20 +144,20 @@ d1.setNumero("001");
 d1.setIdProducto(1);
 detallePedidoService.guardar(d1);
 
-Optional<DetallePedido> detallePedido1 = this.detallePedidoService.buscarPorNumeroNamed("001");
-System.out.println("Detalle pedido encontrado por número(Named): " + detallePedido1);
+Optional<DetallePedido> detallePedido1 = this.detallePedidoService.buscarPorNumeroNamedNative("001");
+System.out.println("Detalle pedido encontrado por número(NamedNative): " + detallePedido1);
 
 
-Optional<DetallePedido> detallePedido2= this.detallePedidoService.buscarPorProductoIdNamed(1);
-System.out.println("Detalle pedido encontrado por id producto(Named): " + detallePedido2);
+Optional<DetallePedido> detallePedido2= this.detallePedidoService.buscarPorProductoIdNamedNative(1);
+System.out.println("Detalle pedido encontrado por id producto(NamedNative): " + detallePedido2);
 
 //Factura-----------------------------------------------------------------------------------------------------------
   Factura f1 = new Factura();
   f1.setNumero("001");
   this.facturaService.guardar(f1);
 
-  Optional<Factura> factura1 = this.facturaService.buscarPorNumeroNamed("001");
-  System.out.println("Factura encontrada por numero(Named):" + factura1);
+  Optional<Factura> factura1 = this.facturaService.buscarPorNumeroNamedNative("001");
+  System.out.println("Factura encontrada por numero(NamedNative):" + factura1);
 
         
 
@@ -156,8 +167,8 @@ Pago p1 = new Pago();
   p1.setNumero("001");
   this.pagoService.guardar(p1);
 
-  Optional<Pago> pago1 = this.pagoService.buscarPorNumeroNamed("001");
-  System.out.println("Pago encontrado por numero(Named):" + pago1);
+  Optional<Pago> pago1 = this.pagoService.buscarPorNumeroNamedNative("001");
+  System.out.println("Pago encontrado por numero(NamedNative):" + pago1);
 
         
 //Producto---------------------------------------------------------------------------------------
@@ -166,11 +177,11 @@ Pago p1 = new Pago();
   pro1.setNombre("Telefono");
   this.productoService.guardar(pro1);
 
-  Optional<Producto> producto1 = this.productoService.buscarPorNumeroNamed("001");
-  System.out.println("Producto encontrado por numero(Named):" + producto1);
+  Optional<Producto> producto1 = this.productoService.buscarPorNumeroNamedNative("001");
+  System.out.println("Producto encontrado por numero(NamedNative):" + producto1);
 
-  Optional<Producto> producto2 = this.productoService.buscarPorNombreNamed("Telefono");
-    System.out.println("Producto encontrado por nombre(Named):" + producto2);
+  Optional<Producto> producto2 = this.productoService.buscarPorNombreNamedNative("Telefono");
+    System.out.println("Producto encontrado por nombre(NamedNative):" + producto2);
 
         
          

@@ -90,6 +90,19 @@ public class PagoRepositoryImpl implements PagoRepository{
       if(!myQuery.getResultList().isEmpty()){
        pago = myQuery.getResultList().get(0);
       }
-    return Optional.ofNullable(pago); }
+    return Optional.ofNullable(pago);
+
+}
+
+    @Override
+    public Optional<Pago> readByNumberNamedNative(String numero) {
+ TypedQuery<Pago> myQuery = this.entityManage.createNamedQuery("Pago.buscarPorNumeroNative", Pago.class);
+        myQuery.setParameter("numero", numero);
+         Pago pago = null;
+      if(!myQuery.getResultList().isEmpty()){
+       pago = myQuery.getResultList().get(0);
+      }
+    return Optional.ofNullable(pago);
+ }
 
 }

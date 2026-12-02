@@ -98,5 +98,29 @@ public class ProductoRepositoryImpl implements ProductoRepository {
       if(!myQuery.getResultList().isEmpty()){
        producto = myQuery.getResultList().get(0);
       }
-    return Optional.ofNullable(producto); }
+    return Optional.ofNullable(producto); 
+
+}
+
+    @Override
+    public Optional<Producto> readByNameNamedNative(String nombre) {
+   TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorNombreNative", Producto.class);
+        myQuery.setParameter("nombre", nombre);
+         Producto producto = null;
+      if(!myQuery.getResultList().isEmpty()){
+       producto = myQuery.getResultList().get(0);
+      }
+    return Optional.ofNullable(producto); 
+ }
+
+    @Override
+    public Optional<Producto> readByNumberNamedNative(String numero) {
+     TypedQuery<Producto> myQuery = this.entityManager.createNamedQuery("Producto.buscarPorNumeroNative", Producto.class);
+        myQuery.setParameter("numero", numero);
+         Producto producto = null;
+      if(!myQuery.getResultList().isEmpty()){
+       producto = myQuery.getResultList().get(0);
+      }
+    return Optional.ofNullable(producto);
+ }
 }

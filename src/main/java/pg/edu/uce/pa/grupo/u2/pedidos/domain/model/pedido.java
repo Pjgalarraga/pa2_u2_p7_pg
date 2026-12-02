@@ -1,14 +1,6 @@
 package pg.edu.uce.pa.grupo.u2.pedidos.domain.model;
 
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.SequenceGenerator;
-import jakarta.persistence.Table;
-
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
@@ -19,6 +11,13 @@ import jakarta.persistence.*;
 
         @NamedQuery(name = "Pedido.buscarPorNumero", query = "SELECT p FROM Pedido p Where p.numero = :numero"),
         @NamedQuery(name = "Pedido.buscarPorProducto", query = "SELECT p FROM Pedido p Where p.producto = :producto")
+})
+
+
+@NamedNativeQueries ({
+    @NamedNativeQuery (name = "Pedido.buscarPorNumeroNative", query = "SELECT * FROM pedidos p WHERE p.pedd_numero= :numero", resultClass = Pedido.class),
+    @NamedNativeQuery (name = "Pedido.buscarPorProductoNative", query = "SELECT * FROM pedidos p WHERE p.pedd_producto= :producto", resultClass = Pedido.class)
+    
 })
 
 @Entity // esta clase es administrada por Jakarta Persistence API
