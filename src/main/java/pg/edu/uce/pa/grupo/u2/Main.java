@@ -90,10 +90,11 @@ for(Pedido pedidos:listaPedidos){
 
 }
  Pedido pedido2 = new Pedido();
-        pedido2.setNumero("PED-007");
-        pedido2.setProducto("Laptop");
+        pedido2.setNumero("PED-002");
+        pedido2.setProducto("telefono");
+        pedido2.setPrecio(100.00);
 
-     //  pedidoService.guardar(pedido2);
+      pedidoService.guardar(pedido2);
 
 //Buscar por numero Named
  Optional<Pedido> pedidoEncontrado=  pedidoService.buscarPorNumeroNamed("PED-001");
@@ -116,8 +117,55 @@ for(Pedido pedidos:listaPedidos){
       Optional<Pedido> pedidoEncontrado4 = pedidoService.buscarPorProductoNamedNative("Laptop");
    System.out.println("Pedido Encontrado por producto(NamedNative): " + pedidoEncontrado4);
        
+      //buscar por numero Criteria
 
-//Cliente ----------------------------------------------------------------------------------------------
+      Optional<Pedido> pedidoEncontrado5 = pedidoService.buscarPorNumeroCriteria("PED-001");
+   System.out.println("Pedido Encontrado por numero(Criteria): " + pedidoEncontrado5);
+
+   //buscar todo Filtro completo
+
+   List<Pedido> pedidosEncontrados = pedidoService.buscarTodoCriteria("PED-002", "telefono", 100.00);
+   for(Pedido pedido : pedidosEncontrados){
+
+      System.out.println("Pedido encontrado (CriteriaFiltros): " + pedido);
+
+
+   }
+
+   //buscar todo Filtro una condicion
+
+   List<Pedido> pedidosEncontrados1 = pedidoService.buscarTodoCriteria("PED-002", null, 0);
+   for(Pedido pedido : pedidosEncontrados1){
+
+      System.out.println("Pedido encontrado (CriteriaFiltros): " + pedido);
+
+
+   }
+
+
+   //buscar todo Filtro dos condicion
+
+   List<Pedido> pedidosEncontrados2 = pedidoService.buscarTodoCriteria("PED-002", "telefono", 0);
+   for(Pedido pedido : pedidosEncontrados2){
+
+      System.out.println("Pedido encontrado (CriteriaFiltros): " + pedido);
+
+
+   }
+
+
+   //buscar todo Filtro null
+
+   List<Pedido> pedidosEncontrados3 = pedidoService.buscarTodoCriteria(null, null, 0);
+   for(Pedido pedido : pedidosEncontrados3){
+
+      System.out.println("Pedido encontrado (CriteriaFiltros): " + pedido);
+
+
+   }
+
+
+   //Cliente ----------------------------------------------------------------------------------------------
  
 Cliente c1 = new Cliente();
 c1.setNumero("001");
