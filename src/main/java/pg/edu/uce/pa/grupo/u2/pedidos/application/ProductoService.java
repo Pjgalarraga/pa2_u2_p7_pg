@@ -56,6 +56,15 @@ public class ProductoService {
         return this.productoRepository.readByNameNamedNative(nombre);
     }
 
+
+         public Optional<Producto> buscarPorNumeroCriteria(String numero){
+        return this.productoRepository.readByNumberCriteria(numero);
+    }
+
+     public  List<Producto> buscarTodoCriteria(String numero, String producto, double precioMinimo){
+        return this.productoRepository.readAllFiltros(numero, producto, precioMinimo);
+    }
+
      public  List<Producto> buscarTodoNative(){
         return this.productoRepository.readAllNative();
     }

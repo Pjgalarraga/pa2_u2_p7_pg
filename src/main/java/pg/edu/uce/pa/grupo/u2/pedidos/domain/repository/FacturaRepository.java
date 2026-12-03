@@ -3,6 +3,7 @@ package pg.edu.uce.pa.grupo.u2.pedidos.domain.repository;
 import java.util.List;
 import java.util.Optional;
 
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
@@ -25,6 +26,11 @@ public interface FacturaRepository {
    public Optional<Factura> readByNumberNamed(String numero);
 
    public Optional<Factura> readByNumberNamedNative(String numero);
+
+        public Optional<Factura> readByNumberCriteria(String numero);
+  
+ public List<Factura> readAllFiltros(String numero, Double precioMinimo);
+    
 
     
     public List<Factura> readAllNative();

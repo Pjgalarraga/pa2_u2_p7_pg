@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.FacturaRepository;
@@ -50,6 +51,15 @@ public class FacturaService {
 
         public Optional<Factura> buscarPorNumeroNamedNative(String numero){
         return this.facturaRepository.readByNumberNamedNative(numero);
+    }
+
+    
+      public Optional<Factura> buscarPorNumeroCriteria(String numero){
+        return this.facturaRepository.readByNumberCriteria(numero);
+    }
+
+    public  List<Factura> buscarTodoCriteria(String numero, Double precioMinimo){
+        return  this.facturaRepository.readAllFiltros(numero, precioMinimo);
     }
 
 

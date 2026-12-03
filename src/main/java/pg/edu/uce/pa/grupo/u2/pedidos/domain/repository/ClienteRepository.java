@@ -24,6 +24,10 @@ public interface ClienteRepository {
 
          public Optional<Cliente> readByNumberNamedNative(String numero);
     public Optional<Cliente> readByCorreoNamedNative(String correo);
+
+       public Optional<Cliente> readByNumberCriteria(String numero);
+  
+ public List<Cliente> readAllFiltros(String numero, String telefono);
     
     public List<Cliente> readAllNative();
 

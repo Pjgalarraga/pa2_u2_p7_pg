@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.DetallePedidoRepository;
@@ -53,6 +54,14 @@ public class DetallePedidoService {
 
     public Optional<DetallePedido> buscarPorProductoIdNamedNative(int idProducto){
         return this.detallePedidoRepository.readByProductIdNamedNative(idProducto);
+    }
+
+      public Optional<DetallePedido> buscarPorNumeroCriteria(String numero){
+        return this.detallePedidoRepository.readByNumberCriteria(numero);
+    }
+
+    public  List<DetallePedido> buscarTodoCriteria(String numero, int  idProducto, Double precioMinimo){
+        return  this.detallePedidoRepository.readAllFiltros(numero, idProducto, precioMinimo);
     }
 
 

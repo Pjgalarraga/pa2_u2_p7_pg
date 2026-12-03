@@ -1,5 +1,6 @@
 package pg.edu.uce.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -8,6 +9,11 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Cliente;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.DetallePedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
@@ -104,5 +110,70 @@ public class PagoRepositoryImpl implements PagoRepository{
       }
     return Optional.ofNullable(pago);
  }
+
+    @Override
+    public Optional<Pago> readByNumberCriteria(String numero) {
+      // 1.Creamos la Clase que va a construir la consulta
+        CriteriaBuilder myBuilder = this.entityManage.getCriteriaBuilder();
+
+        // 2. Definir qué me va a responder la consulta
+        CriteriaQuery<Pago> myQuery = myBuilder.createQuery(Pago.class);
+
+        // 3. Definimos la tabla a la que vamos a consultar
+        Root<Pago> entidad = myQuery.from(Pago.class);
+
+        // 4. Definimos las condiciones de la consulta
+        // Cada condición es un predicado, y se puede concatenar con and() o or()
+        
+        Predicate condicion = myBuilder.equal(entidad.get("numero"), numero);
+
+        // 5. Definimos el SELECT de la consulta
+        myQuery.select(entidad).where(condicion);
+
+        TypedQuery< Pago> query = this.entityManage.createQuery(myQuery);
+        Pago pago = null;
+        if (!query.getResultList().isEmpty()) {
+            pago = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    
+    }
+
+    @Override
+    public List<Pago> readAllFiltros(String numero, String estado, Double precioMinimo) {
+
+          // 1.Creamos la Clase que va a construir la consulta
+        CriteriaBuilder myBuilder = this.entityManage.getCriteriaBuilder();
+
+        // 2. Definir qué me va a responder la consulta
+        CriteriaQuery<Pago> myQuery = myBuilder.createQuery(Pago.class);
+
+        // 3. Definimos la tabla a la que vamos a consultar
+        Root<Pago> entidad = myQuery.from(Pago.class);
+
+     List<Predicate> condiciones = new ArrayList<>();
+
+        if(numero != null){
+
+        //numero = numero
+        Predicate condicionNumero = myBuilder.equal(entidad.get("numero"), numero);
+        condiciones.add(condicionNumero);
+        }
+
+        if(estado != null){
+            Predicate condicionidProducto = myBuilder.equal(entidad.get("estado"), estado);
+        condiciones.add(condicionidProducto);
+        }
+          if(precioMinimo != 0){
+            Predicate condicionPrecio  = myBuilder.equal(entidad.get("monto"), precioMinimo);
+        condiciones.add(condicionPrecio);
+        }
+
+         // 5. Definimos el SELECT de la consulta
+        myQuery.select(entidad).where(condiciones);
+
+        TypedQuery<Pago> query = this.entityManage.createQuery(myQuery);
+        
+        return query.getResultList() ;}
 
 }

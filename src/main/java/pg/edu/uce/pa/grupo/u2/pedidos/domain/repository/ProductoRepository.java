@@ -25,6 +25,11 @@ public interface ProductoRepository {
 
           public Optional<Producto> readByNumberNamedNative(String numero);
       public Optional<Producto> readByNameNamedNative(String nombre);
+      
+           public Optional<Producto> readByNumberCriteria(String numero);
+  
+ public List<Producto> readAllFiltros(String numero, String producto, Double precioMinimo);
+    
 
 
     

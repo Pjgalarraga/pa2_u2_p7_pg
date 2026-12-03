@@ -26,6 +26,11 @@ public interface DetallePedidoRepository {
 
          public Optional<DetallePedido> readByNumberNamedNative(String numero);
     public Optional<DetallePedido> readByProductIdNamedNative(int idProducto);
+
+         public Optional<DetallePedido> readByNumberCriteria(String numero);
+  
+ public List<DetallePedido> readAllFiltros(String numero, int  idProducto, Double precioMinimo);
+    
     
     public List<DetallePedido> readAllNative();
 

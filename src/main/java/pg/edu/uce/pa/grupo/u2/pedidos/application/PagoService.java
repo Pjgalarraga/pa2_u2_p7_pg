@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
+import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Factura;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pago;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
 import pg.edu.uce.pa.grupo.u2.pedidos.domain.repository.PagoRepository;
@@ -43,6 +44,14 @@ public class PagoService {
 
       public Optional<Pago> buscarPorNumeroNamedNative(String numero){
         return this.pagoRepository.readByNumberNamedNative(numero);
+    }
+
+      public Optional<Pago> buscarPorNumeroCriteria(String numero){
+        return this.pagoRepository.readByNumberCriteria(numero);
+    }
+
+    public  List<Pago> buscarTodoCriteria(String numero, String estado, Double precioMinimo){
+        return  this.pagoRepository.readAllFiltros(numero, estado, precioMinimo);
     }
 
 
